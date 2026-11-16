@@ -257,7 +257,7 @@ public class BitmapCollectorAgg extends AggValueSource {
   }
 
   private static byte[] bitmapToBytes(MutableRoaringBitmap bitmap) {
-    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+    ByteArrayOutputStream bos = new ByteArrayOutputStream(bitmap.serializedSizeInBytes());
     DataOutputStream dos = new DataOutputStream(bos);
     try {
       bitmap.serialize(dos);
